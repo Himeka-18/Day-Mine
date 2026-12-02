@@ -1,0 +1,159 @@
+/* =========================================================
+   base.css : テーマカラー変数・フォント・基本リセット
+   ========================================================= */
+:root {
+  --font-sans: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --font-serif: Georgia, "Times New Roman", "YuMincho", "Hiragino Mincho ProN", serif;
+
+  /* 紙面・基本カラー（Light Mode） */
+  --bg-desk: #e9e5df;
+  --bg-paper: #fcfaf7;
+  --bg-paper-alt: #f5f1eb;
+  --bg-tab: #efeae2;
+  --text-main: #2f2d2a;
+  --text-muted: #7a746c;
+  --border-line: #ded7cd;
+  --border-faint: #ebe5dc;
+  --shadow-book: 0 14px 34px rgba(38, 33, 27, 0.14);
+
+  /* テーマカラー（デフォルト: Sage Green） */
+  --accent: #558271;
+  --accent-soft: #e3ede9;
+  --accent-contrast: #ffffff;
+}
+
+/* テーマバリエーション */
+[data-theme="sage"] {
+  --accent: #558271;
+  --accent-soft: #e4eee9;
+}
+[data-theme="rose"] {
+  --accent: #c88a94;
+  --accent-soft: #f8eaed;
+}
+[data-theme="navy"] {
+  --accent: #3d546e;
+  --accent-soft: #e3e9f0;
+}
+[data-theme="sand"] {
+  --accent: #9c8265;
+  --accent-soft: #f2ece4;
+}
+[data-theme="charcoal"] {
+  --accent: #45474a;
+  --accent-soft: #e8e9eb;
+}
+
+/* ダークモード（ナイト手帳） */
+[data-mode="dark"] {
+  --bg-desk: #18191b;
+  --bg-paper: #232528;
+  --bg-paper-alt: #2b2e32;
+  --bg-tab: #1f2124;
+  --text-main: #eae6df;
+  --text-muted: #9e988f;
+  --border-line: #3b3e43;
+  --border-faint: #303338;
+  --shadow-book: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+[data-mode="dark"][data-theme="sage"] { --accent-soft: #293b34; }
+[data-mode="dark"][data-theme="rose"] { --accent-soft: #3d2c30; }
+[data-mode="dark"][data-theme="navy"] { --accent-soft: #273240; }
+[data-mode="dark"][data-theme="sand"] { --accent-soft: #383129; }
+[data-mode="dark"][data-theme="charcoal"] { --accent-soft: #34363a; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-desk);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* 共通ボタン */
+.btn-primary, .btn-primary-sm {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  border-radius: 6px;
+  font-weight: 600;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+.btn-primary { padding: 11px 18px; font-size: 14px; }
+.btn-primary-sm { padding: 6px 12px; font-size: 12px; }
+.btn-primary:hover, .btn-primary-sm:hover { opacity: 0.9; }
+
+.btn-secondary {
+  background-color: var(--bg-paper-alt);
+  border: 1px solid var(--border-line);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.btn-outline-sm {
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-paper);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.btn-outline-sm:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-ghost-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.btn-ghost-sm:hover { color: var(--text-main); }
+
+.btn-text-sm {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-tiny {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-line);
+}
+
+.btn-icon-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-paper);
+  font-size: 12px;
+}
+
+.full-width { width: 100%; }
+.mt-20 { margin-top: 20px; }

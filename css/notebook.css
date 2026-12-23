@@ -1,0 +1,460 @@
+/* =========================================================
+   notebook.css : 手帳フレーム・インデックス・見開き＆めくり演出
+   ========================================================= */
+
+/* ログイン表紙画面 */
+.auth-overlay {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-notebook-cover {
+  display: flex;
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-paper);
+  border-radius: 6px 16px 16px 6px;
+  box-shadow: var(--shadow-book);
+  border: 1px solid var(--border-line);
+  overflow: hidden;
+}
+
+.cover-spine {
+  width: 18px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.cover-content {
+  flex: 1;
+  padding: 36px 32px;
+}
+
+.cover-emblem {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+
+.cover-subtitle {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.auth-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-line);
+  margin-bottom: 18px;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  padding: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+}
+
+.auth-tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* アプリ外枠 */
+.planner-wrapper {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+}
+
+/* 上部インデックスタブ */
+.top-index-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--accent);
+}
+
+.brand-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.index-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.index-tab {
+  padding: 8px 16px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  background-color: var(--bg-tab);
+  color: var(--text-muted);
+  border: 1px solid var(--border-line);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.index-tab.active {
+  background-color: var(--bg-paper);
+  color: var(--accent);
+  padding-top: 10px;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+
+.user-badge {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* 手帳本体フレーム + 右側月別タブ */
+.notebook-frame {
+  display: flex;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-book);
+  min-height: calc(100vh - 82px);
+  position: relative;
+}
+
+.notebook-body {
+  flex: 1;
+  padding: 22px 26px;
+  overflow-x: hidden;
+}
+
+.right-month-tabs {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-line);
+  background-color: var(--bg-tab);
+  border-radius: 0 10px 10px 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.month-tab {
+  flex: 1;
+  padding: 4px 7px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-faint);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transition: background-color 0.2s ease;
+}
+
+.month-tab:hover, .month-tab.active {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.planner-view {
+  display: none;
+}
+.planner-view.active {
+  display: block;
+}
+
+/* シート共通ヘッダー */
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-line);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sheet-kicker {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.sheet-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   見開き1日ページ（Daily Spread）とめくり演出
+   ========================================================= */
+.spread-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.spread-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-page-turn {
+  padding: 6px 12px;
+  font-size: 12px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 5px;
+  font-weight: 600;
+  transition: transform 0.15s ease;
+}
+.btn-page-turn:hover {
+  transform: translateY(-1px);
+}
+
+.mobile-page-switch {
+  display: none;
+  gap: 4px;
+}
+
+.spread-save-status {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.book-spread {
+  display: grid;
+  grid-template-columns: 1fr 14px 1fr;
+  border: 6px solid var(--accent-soft);
+  border-radius: 8px;
+  background-color: var(--bg-paper);
+  box-shadow: inset 0 0 0 1px var(--border-line);
+  perspective: 1600px;
+  overflow: hidden;
+}
+
+/* ページめくりアニメーション */
+.book-spread.turning-next .right-page {
+  animation: pageFlipNext 0.42s ease;
+}
+.book-spread.turning-prev .left-page {
+  animation: pageFlipPrev 0.42s ease;
+}
+
+@keyframes pageFlipNext {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  45% { transform: rotateY(-18deg); opacity: 0.55; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+
+@keyframes pageFlipPrev {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  45% { transform: rotateY(18deg); opacity: 0.55; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+
+.book-page {
+  padding: 18px 20px;
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 中央の綴じ目（リアルな陰影） */
+.book-gutter {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.03),
+    rgba(0, 0, 0, 0.12) 50%,
+    rgba(0, 0, 0, 0.03)
+  );
+  border-left: 1px solid var(--border-faint);
+  border-right: 1px solid var(--border-faint);
+}
+
+@media (max-width: 960px) {
+  .book-spread {
+    display: block;
+  }
+  .book-gutter {
+    display: none;
+  }
+  .mobile-page-switch {
+    display: flex;
+  }
+  .mobile-side-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    border: 1px solid var(--border-line);
+    border-radius: 5px;
+  }
+  .mobile-side-btn.active {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+    border-color: var(--accent);
+  }
+  .book-page {
+    display: none;
+  }
+  .book-page.active-side {
+    display: flex;
+  }
+  .right-month-tabs {
+    display: none;
+  }
+}
+/* =========================================================
+   スマホ表示最適化（notebook.css 追記分）
+   ========================================================= */
+@media (max-width: 600px) {
+  .planner-wrapper {
+    padding: 8px 8px 20px;
+  }
+
+  /* 上部ヘッダーとインデックスタブを見切れなく整列 */
+  .top-index-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 0 2px;
+  }
+
+  .brand-mark {
+    padding-bottom: 0;
+    justify-content: space-between;
+  }
+
+  .header-actions {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding-bottom: 0;
+  }
+
+  .index-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    overflow: visible;
+  }
+
+  .index-tab {
+    padding: 7px 4px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-align: center;
+    border-radius: 6px;
+    border-bottom: 1px solid var(--border-line);
+  }
+
+  .index-tab.active {
+    padding-top: 7px;
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  .notebook-body {
+    padding: 14px 12px;
+  }
+
+  .sheet-title {
+    font-size: 18px;
+  }
+
+  /* ページめくりツールバーの折り返し防止 */
+  .spread-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .spread-page-controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+
+  .btn-page-turn,
+  .spread-page-controls .btn-outline-sm {
+    padding: 7px 2px;
+    font-size: 11px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .mobile-page-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .mobile-side-btn {
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .spread-save-status {
+    text-align: right;
+    font-size: 10px;
+  }
+
+  .book-spread {
+    border-width: 3px;
+  }
+
+  .book-page {
+    padding: 12px 10px;
+    min-height: auto;
+  }
+}
